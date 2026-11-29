@@ -1,0 +1,11 @@
+{
+  "name": "Voice Reply · Google Voice 回覆助手",
+  "short_name": "Voice Reply",
+  "description": "在 iOS 26+ 上快速生成 Google Voice 短信回复草稿。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080b17",
+  "theme_color": "#0b1020",
+  "lang": "zh-Hant",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
