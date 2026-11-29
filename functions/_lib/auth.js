@@ -1,7 +1,7 @@
 import { cookieValue, error, json, now } from './response.js';
 
 const encoder = new TextEncoder();
-const ITERATIONS = 120000;
+const ITERATIONS = 100000;
 
 export function clientInfo(request) {
   return {
