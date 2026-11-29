@@ -1,5 +1,5 @@
 import { body, error, json, now } from '../../_lib/response.js';
-import { audit, ensureTables, getUser, hashPassword, validatePassword, validateUsername } from '../../_lib/auth.js';
+import { audit, ensureTables, getUser, hashPassword, validateUserPassword, validateUsername } from '../../_lib/auth.js';
 
 async function admin(request, env) { await ensureTables(env); const user = await getUser(request, env); if (!user) return { error: error('请先登录管理帐号。', 401) }; if (user.role !== 'admin') return { error: error('没有管理权限。', 403) }; return { user }; }
 export async function onRequestGet({ request, env }) {
@@ -10,7 +10,7 @@ export async function onRequestGet({ request, env }) {
 }
 export async function onRequestPost({ request, env }) {
   const auth = await admin(request, env); if (auth.error) return auth.error; const input = await body(request); const username = String(input.username || '').trim(); const password = String(input.password || '');
-  if (!validateUsername(username)) return error('帐号必须为 3–24 个英文字母。'); if (!validatePassword(password)) return error('密码必须为 8–72 个字符。');
+  if (!validateUsername(username)) return error('帐号必须为 3–24 个英文字母。'); if (!validateUserPassword(password)) return error('密码必须正好 6 个字符。');
   if (await env.DB.prepare(`SELECT id FROM users WHERE lower(username)=lower(?)`).bind(username).first()) return error('该帐号已存在。', 409);
   const { hash, salt } = await hashPassword(password); const at = now(); const result = await env.DB.prepare(`INSERT INTO users(username,password_hash,password_salt,role,created_at,updated_at) VALUES(?,?,?,?,?,?)`).bind(username, hash, salt, 'user', at, at).run(); const id = result.meta.last_row_id;
   await env.DB.prepare(`INSERT INTO user_profiles(user_id) VALUES(?)`).bind(id).run(); await audit(env, request, 'admin-user-create', auth.user.id, { targetUser: username, targetUserId: id }); return json({ ok: true, user: { id, username, role: 'user', points: 0, level: 1 }, message: '用户已创建。' }, 201);

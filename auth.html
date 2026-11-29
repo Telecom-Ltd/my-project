@@ -29,11 +29,11 @@
           <small>3–6 个英文字母，且不可与已有帐号重复</small>
         </label>
         <label>密码
-          <input id="registerPassword" type="password" minlength="8" maxlength="72" pattern=".{8,72}" autocomplete="new-password" required>
-          <small>8–72 个字符</small>
+          <input id="registerPassword" type="password" minlength="6" maxlength="6" pattern=".{6}" autocomplete="new-password" required>
+          <small>正好 6 个字符</small>
         </label>
         <label>确认密码
-          <input id="registerConfirm" type="password" minlength="8" maxlength="72" pattern=".{8,72}" autocomplete="new-password" required>
+          <input id="registerConfirm" type="password" minlength="6" maxlength="6" pattern=".{6}" autocomplete="new-password" required>
         </label>
         <button class="primary" type="submit">注册并前往登录</button>
         <div id="registerMessage" class="message" aria-live="polite"></div>
@@ -45,11 +45,11 @@
           <small>注册成功时生成，请使用你保存的恢复码</small>
         </label>
         <label>新密码
-          <input id="recoveryPassword" type="password" minlength="8" maxlength="72" pattern=".{8,72}" autocomplete="new-password" required>
-          <small>8–72 个字符</small>
+          <input id="recoveryPassword" type="password" minlength="6" maxlength="6" pattern=".{6}" autocomplete="new-password" required>
+          <small>正好 6 个字符</small>
         </label>
         <label>确认新密码
-          <input id="recoveryConfirm" type="password" minlength="8" maxlength="72" pattern=".{8,72}" autocomplete="new-password" required>
+          <input id="recoveryConfirm" type="password" minlength="6" maxlength="6" pattern=".{6}" autocomplete="new-password" required>
         </label>
         <button class="primary" type="submit">找回帐号并重置密码</button>
         <div id="recoveryMessage" class="message" aria-live="polite"></div>
@@ -60,7 +60,7 @@
           <input id="loginUsername" type="text" minlength="3" maxlength="6" pattern="[A-Za-z]{3,6}" autocomplete="username" required>
         </label>
         <label>密码
-          <input id="loginPassword" type="password" minlength="8" maxlength="72" pattern=".{8,72}" autocomplete="current-password" required>
+          <input id="loginPassword" type="password" minlength="6" maxlength="6" pattern=".{6}" autocomplete="current-password" required>
         </label>
         <button class="primary" type="submit">登录并进入前台</button>
         <div id="loginMessage" class="message" aria-live="polite"></div>

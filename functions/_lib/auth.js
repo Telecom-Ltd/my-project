@@ -22,7 +22,8 @@ export async function hashPassword(password, salt = hex(randomBytes(16))) {
 }
 export async function verifyPassword(password, hash, salt) { return (await hashPassword(password, salt)).hash === hash; }
 export function validateUsername(value) { return /^[A-Za-z]{3,24}$/.test(String(value || '')); }
-export function validatePassword(value) { return typeof value === 'string' && value.length >= 8 && value.length <= 72; }
+export function validateUserPassword(value) { return typeof value === 'string' && value.length === 6; }
+export function validateAdminPassword(value) { return typeof value === 'string' && value.length >= 8 && value.length <= 72; }
 export function recoveryCode() { return `VR-${hex(randomBytes(5)).slice(0, 4).toUpperCase()}-${hex(randomBytes(5)).slice(0, 4).toUpperCase()}`; }
 
 export async function ensureTables(env) {
@@ -41,7 +42,7 @@ async function ensureAdmin(env) {
   const existing = await env.DB.prepare(`SELECT id FROM users WHERE role='admin' LIMIT 1`).first();
   if (existing || !env.ADMIN_PASSWORD) return;
   const username = env.ADMIN_USERNAME || 'admin';
-  if (!validateUsername(username) || !validatePassword(env.ADMIN_PASSWORD)) return;
+  if (!validateUsername(username) || !validateAdminPassword(env.ADMIN_PASSWORD)) return;
   const { hash, salt } = await hashPassword(env.ADMIN_PASSWORD); const at = now();
   const result = await env.DB.prepare(`INSERT OR IGNORE INTO users(username,password_hash,password_salt,role,created_at,updated_at) VALUES(?,?,?,?,?,?)`).bind(username, hash, salt, 'admin', at, at).run();
   if (result.meta?.changes) await env.DB.prepare(`INSERT OR IGNORE INTO user_profiles(user_id) VALUES(?)`).bind(result.meta.last_row_id).run();
