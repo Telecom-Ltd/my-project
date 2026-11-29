@@ -84,7 +84,7 @@
       try { const registrations = await navigator.serviceWorker.getRegistrations(); await Promise.all(registrations.map((registration) => registration.unregister())); const keys = await caches.keys(); await Promise.all(keys.map((key) => caches.delete(key))); } catch {}
     })();
   </script>
-  <script src="auth.js?v=10" defer></script>
+  <script src="auth.js?v=11" defer></script>
   <script src="music.js" defer></script>
 </body>
 </html>

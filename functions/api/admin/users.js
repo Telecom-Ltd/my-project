@@ -12,7 +12,7 @@ export async function onRequestGet({ request, env }) {
   return json({ ok: true, users: rows.map(publicUser), me: auth.user });
 }
 export async function onRequestPost({ request, env }) {
-  const auth = await admin(request, env); if (auth.error) return auth.error; const input = await body(request); const username = String(input.username || '').trim(); const password = String(input.password || ''); const role = String(input.role || 'user');
+  const auth = await admin(request, env); if (auth.error) return auth.error; if (!isSuperAdmin(auth.user.role)) return error('子管理员仅可查看用户和处理链接审核。', 403); const input = await body(request); const username = String(input.username || '').trim(); const password = String(input.password || ''); const role = String(input.role || 'user');
   if (!validateUsername(username)) return error('帐号必须为 3–24 个英文字母。'); if (!validateUserPassword(password)) return error('密码必须正好 6 个字符。');
   if (!['user', 'subadmin'].includes(role) || role === 'subadmin' && !isSuperAdmin(auth.user.role)) return error('没有创建该角色的权限。', 403);
   if (await env.DB.prepare(`SELECT id FROM users WHERE lower(username)=lower(?)`).bind(username).first()) return error('该帐号已存在。', 409);

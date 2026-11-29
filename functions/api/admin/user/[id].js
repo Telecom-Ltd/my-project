@@ -1,7 +1,7 @@
 import { body, error, json, now } from '../../../_lib/response.js';
 import { audit, ensureTables, getUser, hashPassword, isAdminRole, isSuperAdmin, validateUserPassword, validateUsername } from '../../../_lib/auth.js';
 async function admin(request, env) { await ensureTables(env); const user = await getUser(request, env); if (!user || !isAdminRole(user.role)) return { error: error('没有管理权限。', 403) }; return { user }; }
-function canManage(actor, target) { return isSuperAdmin(actor.role) ? target.id !== actor.id : actor.role === 'subadmin' && target.role === 'user'; }
+function canManage(actor, target) { return isSuperAdmin(actor.role) && target.id !== actor.id; }
 export async function onRequestPatch({ request, env, params }) {
   const auth = await admin(request, env); if (auth.error) return auth.error; const id = Number(params.id); const input = await body(request); const target = await env.DB.prepare(`SELECT u.id,u.username,CASE WHEN p.admin_role IN ('superadmin','subadmin') THEN p.admin_role ELSE u.role END AS role,p.disabled FROM users u LEFT JOIN user_profiles p ON p.user_id=u.id WHERE u.id=?`).bind(id).first();
   if (!target) return error('用户不存在。', 404); if (!canManage(auth.user, target)) return error('当前管理员不能修改该帐号。', 403);
