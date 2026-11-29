@@ -50,10 +50,6 @@ python3 -m http.server 8080
 
 ## 管理中心
 
-隐藏管理地址：
-
-`https://vr.vrrc.ccwu.cc/ops-portal-4b7d9c2e8a1f6d3c5e0a.html`
-
 首次部署时由 Cloudflare Pages 的 `ADMIN_USERNAME` 和 `ADMIN_PASSWORD` 变量初始化管理员帐号。管理员密码不会写入代码、数据库明文或审计记录；忘记密码时请在 Cloudflare Pages 更新 `ADMIN_PASSWORD` 后重新初始化数据库，或由已有管理员在管理中心重置用户密码。
 
 ## iOS App / IPA
