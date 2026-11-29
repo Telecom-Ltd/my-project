@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,6 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Voice Reply">
+  <script>
+    (() => {
+      if (!localStorage.getItem('voiceReplyUserSession')) {
+        const next = encodeURIComponent(location.pathname.split('/').pop() || 'index.html');
+        location.replace(`auth.html?next=${next}`);
+      }
+    })();
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
@@ -92,7 +100,7 @@
           <button class="secondary-button" id="regenerateButton" type="button" disabled>↻ 重新生成</button>
           <button class="copy-button" id="copyButton" type="button" disabled><span>複製回覆</span><b>⌘ C</b></button>
         </div>
-        <div class="voice-link"><span>完成後到 Google Voice 貼上發送</span><a href="https://voice.google.com/" target="_blank" rel="noopener">開啟 Google Voice ↗</a></div>
+        <div class="voice-link"><span>完成后到 Google Voice 粘贴发送</span><a href="voice.html">打开 Google Voice App ↗</a></div>
       </div>
     </section>
 
@@ -103,7 +111,30 @@
 
     <footer><span>Voice Reply · v1.0</span><span>不會自動發送訊息，送出前請自行確認內容。</span></footer>
   </main>
+  <button class="ai-fab" id="aiFab" type="button" aria-label="打开 AI 助手"><span>✦</span><small>AI</small></button>
+  <aside class="ai-panel" id="aiPanel" aria-hidden="true">
+    <header class="ai-header"><div><span class="ai-spark">✦</span><div><strong>AI 回复助手</strong><small>GPT · Doubao · 自定义模型</small></div></div><button id="aiClose" class="ai-close" type="button" aria-label="关闭">×</button></header>
+    <div class="ai-messages" id="aiMessages"><div class="ai-message assistant">你好，我可以帮你润色短信、调整语气，或直接生成回复。先在设置中填写你的 AI 服务 Key。</div></div>
+    <div class="ai-quick"><button type="button" data-ai-prompt="帮我把当前收到的短信改成自然、礼貌的英文回复。">优化当前回复</button><button type="button" data-ai-prompt="帮我把当前回复变得更简短。">变得简短</button></div>
+    <form class="ai-compose" id="aiForm"><textarea id="aiInput" rows="2" maxlength="2000" placeholder="问 AI，或让它帮你改写…"></textarea><button type="submit" aria-label="发送">➤</button></form>
+    <footer class="ai-footer"><button id="aiSettingsButton" type="button">⚙ 设置模型</button><span id="aiStatus">未配置</span></footer>
+  </aside>
+  <dialog class="ai-settings-dialog" id="aiSettingsDialog">
+    <form method="dialog" id="aiSettingsForm"><button class="dialog-close" value="cancel" type="submit" aria-label="关闭">×</button><p class="eyebrow">AI PROVIDER</p><h2>配置 AI 助手</h2><p class="ai-security-note">Key 仅保存在当前浏览器，不会上传到本项目服务器。静态网页无法替你保护 Key，请勿在公共设备保存。</p><label>服务商<select id="aiProvider"><option value="gpt">GPT / OpenAI</option><option value="doubao">Doubao / 火山方舟</option><option value="custom">自定义 OpenAI 兼容</option></select></label><label>API 地址<input id="aiBaseUrl" type="url" placeholder="https://api.openai.com/v1"></label><label>模型<input id="aiModel" placeholder="gpt-4o-mini"></label><label>API Key<input id="aiApiKey" type="password" autocomplete="off" placeholder="sk-…"></label><div class="ai-setting-actions"><button class="secondary-button" value="cancel" type="submit">取消</button><button class="primary-button" id="aiSaveButton" value="save" type="submit">保存配置</button></div></form>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="theme-dialog" id="themeDialog">
+    <form method="dialog" id="themeForm">
+      <button class="dialog-close" value="cancel" type="submit" aria-label="关闭">×</button>
+      <p class="eyebrow">CUSTOM GRADIENT</p><h2>自定义渐变主题</h2>
+      <p class="dialog-copy">选择两个颜色和渐变方向，主题会保存在当前浏览器。</p>
+      <div class="theme-colors"><label>起始色<input id="gradientStart" type="color" value="#ff9fbd"></label><label>结束色<input id="gradientEnd" type="color" value="#ffd1df"></label></div>
+      <label class="gradient-angle-label">渐变方向 <output id="gradientAngleValue">135°</output><input id="gradientAngle" type="range" min="0" max="360" value="135"></label>
+      <div class="gradient-preview" id="gradientPreview"></div>
+      <div class="theme-presets"><button type="button" data-gradient="#ff9fbd,#ffd1df,135">樱花粉</button><button type="button" data-gradient="#a78bfa,#67e8f9,135">紫青</button><button type="button" data-gradient="#fb7185,#fbbf24,135">暖阳</button><button type="button" data-gradient="#34d399,#60a5fa,135">薄荷蓝</button></div>
+      <div class="theme-actions"><button class="secondary-button" value="cancel" type="submit">取消</button><button class="primary-button" id="themeSaveButton" value="save" type="submit">应用主题</button></div>
+    </form>
+  </dialog>
   <dialog class="avatar-dialog" id="avatarDialog">
     <form method="dialog" id="avatarForm">
       <button class="dialog-close" value="cancel" aria-label="关闭">×</button>
