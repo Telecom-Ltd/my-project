@@ -19,6 +19,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="audit.css">
   <title>Voice Reply · Google Voice 回覆助手</title>
 </head>
 <body>
@@ -34,6 +35,7 @@
         <span class="privacy-pill"><i></i><span id="privacyLabel">資料只留在本機</span></span>
         <label class="language-control" for="languageSelect"><span id="languageLabel">語言</span><select id="languageSelect" aria-label="選擇語言"><option value="zh-Hant">繁體</option><option value="zh-Hans">简体</option><option value="en">English</option></select></label>
         <button class="avatar-button" id="avatarButton" type="button" aria-label="更換頭像 ID"><span id="avatarPreview">VR</span><span id="avatarIdDisplay">guest</span></button>
+        <button class="account-link" id="accountButton" type="button">帐号</button>
         <a class="admin-link" href="admin.html">管理</a>
         <button class="icon-button" id="themeCustomizer" type="button" aria-label="自定义渐变主题">✦</button>
         <button class="icon-button" id="themeToggle" type="button" aria-label="切換顏色主題">☼</button>
@@ -122,7 +124,20 @@
   <dialog class="ai-settings-dialog" id="aiSettingsDialog">
     <form method="dialog" id="aiSettingsForm"><button class="dialog-close" value="cancel" type="submit" aria-label="关闭">×</button><p class="eyebrow">AI PROVIDER</p><h2>配置 AI 助手</h2><p class="ai-security-note">Key 仅保存在当前浏览器，不会上传到本项目服务器。静态网页无法替你保护 Key，请勿在公共设备保存。</p><label>服务商<select id="aiProvider"><option value="gpt">GPT / OpenAI</option><option value="doubao">Doubao / 火山方舟</option><option value="custom">自定义 OpenAI 兼容</option></select></label><label>API 地址<input id="aiBaseUrl" type="url" placeholder="https://api.openai.com/v1"></label><label>模型<input id="aiModel" placeholder="gpt-4o-mini"></label><label>API Key<input id="aiApiKey" type="password" autocomplete="off" placeholder="sk-…"></label><div class="ai-setting-actions"><button class="secondary-button" value="cancel" type="submit">取消</button><button class="primary-button" id="aiSaveButton" value="save" type="submit">保存配置</button></div></form>
   </dialog>
+  <div class="audit-consent hidden" id="auditConsent"><div><strong>启用操作审计？</strong><p>仅记录注册、登录、生成回复、复制回复和打开 Google Voice 等操作，不记录逐字输入、IP、密码或 API Key。记录保存在当前浏览器，可随时在后台清除。</p></div><div><button id="auditDeny" type="button">暂不启用</button><button id="auditAllow" type="button">同意记录</button></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="account-dialog" id="accountDialog">
+    <form method="dialog" id="accountForm">
+      <button class="dialog-close" value="cancel" type="submit" aria-label="关闭">×</button>
+      <p class="eyebrow">ACCOUNT SETTINGS</p><h2>帐号设置</h2><p class="dialog-copy">修改后立即生效。帐号仅允许 3–6 个英文字母，且不可与其他帐号重复。</p>
+      <label>当前帐号<input id="accountUsername" readonly></label>
+      <label>新帐号<input id="newUsername" minlength="3" maxlength="6" pattern="[A-Za-z]{3,6}" placeholder="留空表示不修改"></label>
+      <label>新密码<input id="newPassword" type="password" minlength="6" maxlength="6" pattern=".{6}" placeholder="留空表示不修改"></label>
+      <label>确认新密码<input id="confirmNewPassword" type="password" minlength="6" maxlength="6" pattern=".{6}" placeholder="修改密码时必填"></label>
+      <div id="accountMessage" class="account-message"></div>
+      <div class="theme-actions"><button class="secondary-button" value="cancel" type="submit">取消</button><button class="primary-button" id="accountSaveButton" value="save" type="submit">保存修改</button></div>
+    </form>
+  </dialog>
   <dialog class="theme-dialog" id="themeDialog">
     <form method="dialog" id="themeForm">
       <button class="dialog-close" value="cancel" type="submit" aria-label="关闭">×</button>
@@ -154,7 +169,9 @@
     </form>
   </dialog>
   <script src="config.js"></script>
+  <script src="audit.js"></script>
   <script src="app.js" defer></script>
+  <script src="account.js" defer></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

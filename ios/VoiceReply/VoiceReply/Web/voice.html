@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#190d18">
   <title>打开 Google Voice</title>
   <link rel="stylesheet" href="voice.css">
+  <link rel="stylesheet" href="audit.css">
   <script>
     if (!localStorage.getItem('voiceReplyUserSession')) {
       location.replace(`auth.html?next=voice.html`);
@@ -26,6 +27,7 @@
     </section>
     <p class="note">Google Voice 不提供个人短信自动发送 API，生成回复后请在 App 内确认并手动发送。</p>
   </main>
+  <script src="audit.js"></script>
   <script src="voice.js" defer></script>
 </body>
 </html>

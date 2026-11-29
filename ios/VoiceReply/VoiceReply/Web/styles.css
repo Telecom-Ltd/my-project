@@ -202,6 +202,15 @@ body { background: radial-gradient(circle at 75% -10%, #4f243d 0, transparent 34
 .light-theme .ambient-one { background: #ffc0d3; }
 .light-theme .ambient-two { background: #edd5ef; }
 .light-theme textarea, .light-theme input, .light-theme .language-control select { background: rgba(255,255,255,.74); }
+.account-link { padding: 0; border: 0; color: var(--muted); background: transparent; font-size: 10px; cursor: pointer; }
+.account-link:hover { color: var(--accent-bright); }
+.account-dialog { width: min(390px, calc(100% - 30px)); padding: 0; border: 1px solid var(--line-strong); border-radius: 20px; color: var(--text); background: #2c1629; box-shadow: var(--shadow); }
+.account-dialog::backdrop { background: rgba(12, 3, 11, .72); backdrop-filter: blur(5px); }
+.account-dialog form { position: relative; padding: 27px; }
+.account-dialog h2 { margin: 0 0 8px; font-size: 21px; }
+.account-dialog label { display: block; margin: 12px 0; color: var(--muted); font-size: 11px; }
+.account-dialog input { width: 100%; margin-top: 7px; padding: 11px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: rgba(24, 10, 22, .8); font-size: 12px; }
+.account-message { min-height: 18px; margin-top: 8px; color: var(--danger); font-size: 10px; }
 .theme-dialog { width: min(390px, calc(100% - 30px)); padding: 0; border: 1px solid var(--line-strong); border-radius: 20px; color: var(--text); background: #2c1629; box-shadow: var(--shadow); }
 .theme-dialog::backdrop { background: rgba(12, 3, 11, .72); backdrop-filter: blur(5px); }
 .theme-dialog form { position: relative; padding: 27px; }
@@ -256,6 +265,6 @@ body { background: radial-gradient(circle at 75% -10%, #4f243d 0, transparent 34
 .ai-setting-actions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; margin-top: 18px; }
 .ai-setting-actions .secondary-button { padding: 10px; }
 .ai-setting-actions .primary-button { padding: 10px; }
-.light-theme .ai-panel, .light-theme .ai-settings-dialog { color: var(--text); background: #fff8fa; }
+.light-theme .ai-panel, .light-theme .ai-settings-dialog, .light-theme .account-dialog { color: var(--text); background: #fff8fa; }
 .light-theme .ai-settings-dialog input, .light-theme .ai-settings-dialog select { background: #fff; }
 @media (max-width: 520px) { .ai-fab { right: 15px; bottom: 15px; } .ai-panel { right: 15px; bottom: 80px; width: calc(100% - 30px); height: min(570px, calc(100vh - 100px)); } }

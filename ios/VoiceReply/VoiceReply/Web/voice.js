@@ -3,6 +3,7 @@ const webUrl = 'https://voice.google.com/';
 const fallback = document.querySelector('#fallback');
 let fallbackTimer;
 function openGoogleVoice() {
+  window.VoiceReplyAudit?.log('open-google-voice');
   fallback.textContent = '正在尝试打开 Google Voice App…';
   clearTimeout(fallbackTimer);
   const started = Date.now();
