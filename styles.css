@@ -381,3 +381,38 @@ button, a, select, input[type="color"] { -webkit-tap-highlight-color: transparen
 .comment-form input { min-width:0; margin:0; padding:8px 9px; font-size:11px; }
 .comment-form button { flex:0 0 auto; padding:7px 9px; border:0; border-radius:8px; color:#421629; background:linear-gradient(100deg,var(--pink),var(--pink2)); font-size:10px; font-weight:700; }
 @media(max-width:767px){.ad-slot{align-items:flex-start;flex-direction:column;gap:9px}.news-grid{grid-template-columns:1fr}.member-section{padding:15px}.member-heading{align-items:flex-start;flex-direction:column;gap:5px}}
+
+/* Compact card rhythm */
+.shell { width: min(1120px, calc(100% - 40px)); padding-top: 22px; }
+.hero { gap: 22px; padding: 58px 0 28px; }
+.hero-card { min-width: 132px; padding: 14px 16px; }
+.hero-card strong { font-size: 28px; }
+.workspace-grid { gap: 13px; }
+.input-panel, .output-panel { padding: 19px; }
+.panel-heading { margin-bottom: 16px; }
+textarea { min-height: 120px; padding: 12px; }
+.field-meta { margin-bottom: 17px; }
+.context-block { margin-bottom: 17px; }
+.tone-block { margin-bottom: 16px; }
+.tone-option { min-height: 52px; padding: 8px 5px; }
+.reply-stage { min-height: 260px; padding: 14px; }
+.output-actions { margin-top: 11px; }
+.voice-link { margin-top: 12px; }
+.templates-section { margin-top: 44px; }
+.section-heading { margin-bottom: 12px; }
+.section-heading h2 { font-size: 20px; }
+.template-grid { gap: 9px; }
+.template-card { min-height: 88px; padding: 13px; }
+.ad-slot { margin-top: 14px; padding: 12px 15px; }
+.member-section { margin-top: 14px; padding: 14px 16px; }
+.member-badge { flex-basis: 36px; width: 36px; height: 36px; font-size: 17px; }
+.member-progress { margin-top: 9px; }
+.news-section { margin-top: 42px; }
+.news-grid { gap: 9px; }
+.news-card { gap: 9px; padding: 13px; }
+.news-card h3 { margin: 6px 0 5px; font-size: 12px; }
+.comment-panel { margin-top: 10px; padding-top: 9px; }
+.comment-list { margin: 5px 0; }
+.comment-row { padding: 5px 0; }
+@media (min-width: 768px) { .workspace-grid { align-items: start; } }
+@media (max-width: 767px) { .shell { width: min(100% - 24px, 620px); } .hero { padding: 42px 0 22px; } .input-panel, .output-panel { padding: 15px; } .reply-stage { min-height: 220px; } .news-section { margin-top: 34px; } }
