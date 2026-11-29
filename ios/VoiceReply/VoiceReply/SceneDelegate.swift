@@ -13,8 +13,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate, WKNavigationDeleg
         let webView = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
         webView.navigationDelegate = self
         webView.allowsBackForwardNavigationGestures = false
-        if let webRoot = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web") {
-            webView.loadFileURL(webRoot, allowingReadAccessTo: webRoot.deletingLastPathComponent())
+        if let remoteURL = URL(string: "https://vr.vrrc.ccwu.cc/") {
+            webView.load(URLRequest(url: remoteURL))
         }
 
         let root = UIViewController()
