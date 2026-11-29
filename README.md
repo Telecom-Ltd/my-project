@@ -11,8 +11,8 @@ Google Voice 回覆助手，使用原生 JavaScript / CSS / HTML 打造，適合
 - 快速回覆範本、樱花粉主題、深色／淺色模式
 - 繁體中文、简体中文、English 切換
 - 可更換本機頭像 ID 與頭像顏色
-- 使用 localStorage 保存偏好；不連接後端時也可離線使用
-- 可選 Node 管理后台：登录、模板增刪改、系统设置、统计数据
+- 使用 localStorage 保存偏好、模板、统计；不需要后端或 API
+- 静态管理后台：登录、模板增删改、系统设置、统计数据
 - PWA manifest，可在 iOS 26+ Safari 加入主畫面
 
 ## 本機預覽
@@ -33,15 +33,13 @@ python3 -m http.server 8080
 
 ## 前台与后台
 
-- 前台：`index.html`，可直接部署到 GitHub Pages。
-- 后台：`server/server.js`，Node.js 18+；管理员密码只从环境变量读取，不写入代码。
-- 本机运行：
+- 前台与后台均为纯静态页面，可直接部署到 GitHub Pages。
+- 不使用 API、Node、数据库或服务器；模板、设置、统计保存在当前浏览器的 `localStorage`。
+- 静态管理员帐号规则：帐号必须是唯一的 3–6 个英文字母；密码必须正好 6 个字符。
+- 当前默认帐号：`admin`；当前密码：`Vr2026`。
+- 安全提示：静态帐号会随前端代码公开，适合个人使用，不适合高安全场景。修改帐号密码请编辑 `config.js`，并保持规则不变。
 
-```bash
-ADMIN_PASSWORD='设置一个强密码' ADMIN_SECRET='随机长字符串' npm start
-```
-
-打开 `http://localhost:8787/admin.html` 登录后台。生产部署可使用 Docker 或 Render，设置 `ADMIN_PASSWORD`、`ADMIN_SECRET`、`ALLOWED_ORIGINS` 环境变量；再把 `config.example.js` 复制为 `config.js`，将 `apiEnabled` 设为 `true` 并填写后端 HTTPS 地址。不要把真实密码、Token 或私钥提交到 GitHub。
+后台地址：`https://telecom-ltd.github.io/my-project/admin.html`
 
 ## iOS App / IPA
 
