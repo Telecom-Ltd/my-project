@@ -8,6 +8,11 @@
   <link rel="stylesheet" href="auth.css">
   <link rel="stylesheet" href="audit.css">
   <script src="audit-client.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.getRegistrations().then((registrations) => Promise.all(registrations.map((registration) => registration.unregister()))).then(() => caches.keys()).then((keys) => Promise.all(keys.map((key) => caches.delete(key)))).catch(() => {});
+    }
+  </script>
 </head>
 <body>
   <main class="auth-shell">
@@ -73,7 +78,13 @@
       <audio id="bgMusic" loop preload="metadata"></audio>
     </section>
   </main>
-  <script src="auth.js" defer></script>
+  <script>
+    window.__legacyWorkerCleanup = (async () => {
+      if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+      try { const registrations = await navigator.serviceWorker.getRegistrations(); await Promise.all(registrations.map((registration) => registration.unregister())); const keys = await caches.keys(); await Promise.all(keys.map((key) => caches.delete(key))); } catch {}
+    })();
+  </script>
+  <script src="auth.js?v=10" defer></script>
   <script src="music.js" defer></script>
 </body>
 </html>

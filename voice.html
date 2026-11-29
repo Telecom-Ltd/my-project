@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="voice.css">
   <link rel="stylesheet" href="audit.css">
   <script>
-    (async () => { try { const response = await fetch('/api/auth/login', { credentials: 'include' }); if (!response.ok) throw new Error('unauthorized'); } catch { location.replace('auth.html?next=voice.html'); } })();
+    (async () => { try { const response = await fetch(`/api/auth/login?_=${Date.now()}`, { credentials: 'include', cache: 'no-store' }); if (!response.ok) throw new Error('unauthorized'); } catch { location.replace('auth.html?next=voice.html'); } })();
   </script>
 </head>
 <body>

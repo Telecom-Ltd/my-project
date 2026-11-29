@@ -8,9 +8,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Voice Reply">
   <script>
+    window.__legacyWorkerCleanup = (async () => {
+      if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+      try {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((registration) => registration.unregister()));
+        const keys = await caches.keys();
+        await Promise.all(keys.map((key) => caches.delete(key)));
+      } catch {}
+    })();
     (async () => {
-      try { const response = await fetch('/api/auth/login', { credentials: 'include' }); if (!response.ok) throw new Error('unauthorized'); }
-      catch { const next = encodeURIComponent(location.pathname.split('/').pop() || 'index.html'); location.replace(`auth.html?next=${next}`); }
+      try { await window.__legacyWorkerCleanup; const response = await fetch(`/api/auth/login?_=${Date.now()}`, { credentials: 'include', cache: 'no-store' }); if (response.status === 401 || response.status === 403) throw new Error('unauthorized'); }
+      catch (error) { if (error.message !== 'unauthorized') return; const next = encodeURIComponent(location.pathname.split('/').pop() || 'index.html'); location.replace(`auth.html?next=${next}&v=10`); }
     })();
   </script>
   <link rel="manifest" href="manifest.webmanifest">
@@ -191,10 +200,5 @@
   <script src="news.js" defer></script>
   <script src="app.js" defer></script>
   <script src="account.js" defer></script>
-  <script>
-    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
-  </script>
 </body>
 </html>

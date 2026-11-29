@@ -2,7 +2,7 @@
   const SESSION_KEY = 'voiceReplyUserSession';
   const readSession = () => { try { return JSON.parse(localStorage.getItem(SESSION_KEY)) || null; } catch { return null; } };
   const saveSession = (user) => { const old = readSession() || {}; localStorage.setItem(SESSION_KEY, JSON.stringify({ ...old, id: user.id, username: user.username, role: user.role, points: user.points || 0, level: user.level || 1 })); };
-  const api = async (path, options = {}) => { const response = await fetch(path, { credentials: 'include', ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } }); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.error || '请求失败'); return data; };
+  const api = async (path, options = {}) => { const method = String(options.method || 'GET').toUpperCase(); const requestPath = method === 'GET' ? `${path}${path.includes('?') ? '&' : '?'}_=${Date.now()}` : path; const response = await fetch(requestPath, { cache: 'no-store', credentials: 'include', ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } }); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.error || '请求失败'); return data; };
   const levels = [{ level: 1, name: '新芽', min: 0 }, { level: 2, name: '初识', min: 100 }, { level: 3, name: '熟练', min: 300 }, { level: 4, name: '活跃', min: 600 }, { level: 5, name: '达人', min: 1000 }, { level: 6, name: '领航员', min: 1600 }];
   const levelFor = (points) => levels.reduce((result, item) => points >= item.min ? item : result, levels[0]);
   const nextLevel = (level) => levels.find((item) => item.level === level.level + 1) || null;
