@@ -9,7 +9,7 @@ export async function onRequestGet({ request, env }) {
   const url = new URL(request.url); const q = String(url.searchParams.get('q') || '').trim(); const limit = Math.min(200, Math.max(1, Number(url.searchParams.get('limit')) || 100));
   const where = q ? 'WHERE u.username LIKE ? OR p.nickname LIKE ?' : ''; const binds = q ? [`%${q}%`, `%${q}%`, limit] : [limit];
   const rows = (await env.DB.prepare(`SELECT u.id,u.username,CASE WHEN p.admin_role IN ('superadmin','subadmin') THEN p.admin_role ELSE u.role END AS role,u.created_at,u.updated_at,p.points,p.level,p.disabled,p.last_login_at,p.nickname,p.avatar_url,p.avatar_id FROM users u LEFT JOIN user_profiles p ON p.user_id=u.id ${where} ORDER BY u.created_at DESC LIMIT ?`).bind(...binds).all()).results || [];
-  return json({ ok: true, users: rows.filter((row) => canManage(auth.user, row.role) || row.id === auth.user.id).map(publicUser), me: auth.user });
+  return json({ ok: true, users: rows.map(publicUser), me: auth.user });
 }
 export async function onRequestPost({ request, env }) {
   const auth = await admin(request, env); if (auth.error) return auth.error; const input = await body(request); const username = String(input.username || '').trim(); const password = String(input.password || ''); const role = String(input.role || 'user');
