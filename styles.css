@@ -268,3 +268,74 @@ body { background: radial-gradient(circle at 75% -10%, #4f243d 0, transparent 34
 .light-theme .ai-panel, .light-theme .ai-settings-dialog, .light-theme .account-dialog { color: var(--text); background: #fff8fa; }
 .light-theme .ai-settings-dialog input, .light-theme .ai-settings-dialog select { background: #fff; }
 @media (max-width: 520px) { .ai-fab { right: 15px; bottom: 15px; } .ai-panel { right: 15px; bottom: 80px; width: calc(100% - 30px); height: min(570px, calc(100vh - 100px)); } }
+
+/* Responsive layout contract: phone 320–767, tablet 768–1099, desktop 1100+. */
+:root { --touch-target: 44px; }
+html { overflow-x: hidden; }
+body { min-width: 320px; }
+button, a, select, input[type="color"] { -webkit-tap-highlight-color: transparent; }
+@media (min-width: 1100px) {
+  .shell { width: min(1220px, calc(100% - 72px)); }
+  .hero { min-height: 270px; }
+  .workspace-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .template-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .top-actions { gap: 18px; }
+  .primary-button, .copy-button, .secondary-button { min-height: 44px; }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .shell { width: min(920px, calc(100% - 48px)); padding-top: 24px; }
+  .hero { align-items: center; padding: 64px 0 34px; }
+  h1 { font-size: clamp(42px, 6vw, 56px); }
+  .workspace-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .input-panel, .output-panel { padding: 21px; }
+  .tone-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tone-option { min-height: 62px; padding: 11px 9px; }
+  .template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .template-card { min-height: 116px; }
+  .ai-panel { right: 24px; bottom: 88px; width: min(390px, calc(100% - 48px)); }
+  .dialog-close, .ai-close { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 767px) {
+  .shell { width: min(100% - 28px, 620px); padding: 16px 0 28px; }
+  .topbar { align-items: flex-start; }
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; gap: 8px 11px; max-width: 62%; }
+  .privacy-pill { display: none; }
+  .brand-mark { flex: 0 0 34px; }
+  .hero { padding: 48px 0 28px; }
+  h1 { max-width: 100%; font-size: clamp(36px, 11vw, 48px); }
+  .hero-copy { font-size: 13px; }
+  .hero-card { min-width: 132px; margin-top: 20px; }
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .input-panel, .output-panel { padding: 18px; }
+  textarea { min-height: 132px; font-size: 16px; }
+  input { min-height: var(--touch-target); font-size: 16px; }
+  .tone-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tone-option { min-height: var(--touch-target); padding: 10px 8px; }
+  .tone-option small { white-space: normal; line-height: 1.35; }
+  .primary-button, .copy-button, .secondary-button { min-height: var(--touch-target); }
+  .output-actions { grid-template-columns: minmax(0, 1fr); }
+  .voice-link { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .voice-link a { display: inline-flex; align-items: center; min-height: 36px; }
+  .template-grid { grid-template-columns: minmax(0, 1fr); }
+  .template-card { min-height: 92px; }
+  footer { padding-top: 36px; }
+  .ai-fab { width: 52px; height: 52px; }
+  .ai-panel { right: 14px; bottom: 78px; width: calc(100% - 28px); height: min(590px, calc(100dvh - 96px)); }
+  .ai-compose textarea { font-size: 16px; }
+  .account-dialog, .theme-dialog, .avatar-dialog, .ai-settings-dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }
+  .account-dialog form, .theme-dialog form, .avatar-dialog form, .ai-settings-dialog form { padding: 22px 18px; }
+  .dialog-close { top: 7px; right: 8px; min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 380px) {
+  .shell { width: calc(100% - 20px); }
+  .brand strong { font-size: 13px; }
+  .brand small { font-size: 9px; }
+  .top-actions { max-width: 58%; gap: 6px 8px; }
+  .language-control select { max-width: 65px; }
+  .avatar-button > span:last-child, .admin-link, .account-link { display: none; }
+  .input-panel, .output-panel { padding: 15px; }
+  .panel-heading h2 { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

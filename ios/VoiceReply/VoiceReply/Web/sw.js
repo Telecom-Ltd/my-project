@@ -1,5 +1,5 @@
-const CACHE = 'voice-reply-v5';
-const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg', './config.js', './audit.js', './audit.css', './account.js', './admin.html', './admin.css', './admin.js', './auth.html', './auth.css', './auth.js', './voice.html', './voice.css', './voice.js'];
+const CACHE = 'voice-reply-v7';
+const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg', './config.js', './audit.js', './audit.css', './account.js', './ops-portal-4b7d9c2e8a1f6d3c5e0a.html', './admin.css', './admin.js', './auth.html', './auth.css', './auth.js', './voice.html', './voice.css', './voice.js', './music.js'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

@@ -7,7 +7,7 @@
   <title>Voice Reply · 注册 / 登录</title>
   <link rel="stylesheet" href="auth.css">
   <link rel="stylesheet" href="audit.css">
-  <script src="audit.js"></script>
+  <script src="audit-client.js"></script>
 </head>
 <body>
   <main class="auth-shell">
@@ -39,6 +39,22 @@
         <div id="registerMessage" class="message" aria-live="polite"></div>
       </form>
 
+      <form id="recoveryForm" class="auth-form hidden">
+        <label>恢复码
+          <input id="recoveryCode" type="text" inputmode="text" autocomplete="one-time-code" placeholder="例如 VR-ABCD-EFGH" required>
+          <small>注册成功时生成，请使用你保存的恢复码</small>
+        </label>
+        <label>新密码
+          <input id="recoveryPassword" type="password" minlength="6" maxlength="6" pattern=".{6}" autocomplete="new-password" required>
+          <small>正好 6 个字符</small>
+        </label>
+        <label>确认新密码
+          <input id="recoveryConfirm" type="password" minlength="6" maxlength="6" pattern=".{6}" autocomplete="new-password" required>
+        </label>
+        <button class="primary" type="submit">找回帐号并重置密码</button>
+        <div id="recoveryMessage" class="message" aria-live="polite"></div>
+      </form>
+
       <form id="loginForm" class="auth-form hidden">
         <label>帐号
           <input id="loginUsername" type="text" minlength="3" maxlength="6" pattern="[A-Za-z]{3,6}" autocomplete="username" required>
@@ -48,9 +64,16 @@
         </label>
         <button class="primary" type="submit">登录并进入前台</button>
         <div id="loginMessage" class="message" aria-live="polite"></div>
+        <button id="forgotButton" class="text-link" type="button">忘记帐号 / 密码？</button>
       </form>
+    </section>
+    <section class="music-dock" id="musicDock" aria-label="登录页背景音乐">
+      <div class="music-copy"><span class="music-disc">♫</span><div><strong>SAKURA (English Ver.)</strong><small id="musicStatus">请选择你拥有授权的音频文件</small></div></div>
+      <div class="music-controls"><button id="musicPlay" type="button" disabled aria-label="播放背景音乐">▶</button><input id="musicProgress" type="range" min="0" max="100" value="0" aria-label="音乐进度"><button id="musicVolume" type="button" aria-label="静音">🔊</button><button id="musicStop" type="button" disabled aria-label="关闭歌曲">■</button><label class="music-upload">导入<input id="musicFile" type="file" accept="audio/*"></label></div>
+      <audio id="bgMusic" loop preload="metadata"></audio>
     </section>
   </main>
   <script src="auth.js" defer></script>
+  <script src="music.js" defer></script>
 </body>
 </html>
