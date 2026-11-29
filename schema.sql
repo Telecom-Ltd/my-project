@@ -14,17 +14,14 @@ CREATE TABLE IF NOT EXISTS sessions (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
-CREATE TABLE IF NOT EXISTS templates (
-  id TEXT PRIMARY KEY,
-  title TEXT NOT NULL,
-  content TEXT NOT NULL,
-  enabled INTEGER NOT NULL DEFAULT 1,
-  updated_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS settings (
-  key TEXT PRIMARY KEY,
-  value TEXT NOT NULL,
-  updated_at TEXT NOT NULL
+CREATE TABLE IF NOT EXISTS user_profiles (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  points INTEGER NOT NULL DEFAULT 0,
+  level INTEGER NOT NULL DEFAULT 1,
+  disabled INTEGER NOT NULL DEFAULT 0,
+  recovery_code_hash TEXT,
+  recovery_code_hint TEXT,
+  last_login_at TEXT
 );
 CREATE TABLE IF NOT EXISTS audit_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -34,16 +31,5 @@ CREATE TABLE IF NOT EXISTS audit_log (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_log(created_at DESC);
-CREATE TABLE IF NOT EXISTS rate_limits (
-  key TEXT PRIMARY KEY,
-  count INTEGER NOT NULL,
-  reset_at INTEGER NOT NULL
-);
-INSERT OR IGNORE INTO settings(key,value,updated_at) VALUES
-  ('appName','Voice Reply',datetime('now')),
-  ('defaultTone','natural',datetime('now')),
-  ('allowAnonymousMetrics','false',datetime('now'));
-INSERT OR IGNORE INTO templates(id,title,content,enabled,updated_at) VALUES
-  ('confirm-time','确认时间','好的，时间没问题，到时候见。',1,datetime('now')),
-  ('reschedule','需要改期','我们可以改约其他时间吗？',1,datetime('now')),
-  ('reply-later','稍后回复','我现在有点忙，稍后回复你。',1,datetime('now'));
+CREATE TABLE IF NOT EXISTS templates (id TEXT PRIMARY KEY,title TEXT NOT NULL,content TEXT NOT NULL,enabled INTEGER NOT NULL DEFAULT 1,updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY,value TEXT NOT NULL,updated_at TEXT NOT NULL);

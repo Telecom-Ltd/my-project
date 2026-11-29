@@ -1,0 +1,7 @@
+import { body, error, json, now, sessionCookie } from '../../_lib/response.js';
+import { audit, createSession, digest, ensureTables, getUser, hashPassword, validatePassword } from '../../_lib/auth.js';
+export async function onRequestPost({ request, env }) {
+  await ensureTables(env); const input = await body(request); const code = String(input.recoveryCode || '').trim().toUpperCase(); const password = String(input.password || ''); if (!/^VR-[A-F0-9]{4}-[A-F0-9]{4}$/.test(code)) return error('恢复码格式不正确。'); if (!validatePassword(password)) return error('密码必须为 8–72 个字符。');
+  const row = await env.DB.prepare(`SELECT u.id,u.username,p.recovery_code_hash FROM user_profiles p JOIN users u ON u.id=p.user_id WHERE p.recovery_code_hash=?`).bind(await digest(code)).first(); if (!row) { await audit(env, request, 'password-recovery-failed', null, {}); return error('恢复码无效。', 401); }
+  const { hash, salt } = await hashPassword(password); await env.DB.batch([env.DB.prepare(`UPDATE users SET password_hash=?,password_salt=?,updated_at=? WHERE id=?`).bind(hash,salt,now(),row.id),env.DB.prepare(`UPDATE user_profiles SET recovery_code_hash=NULL,recovery_code_hint=NULL WHERE user_id=?`).bind(row.id)]); await audit(env, request, 'password-recovery', row.id, {}); const token = await createSession(env, request, row.id); return json({ ok:true, user:{id:row.id,username:row.username,role:'user'}, message:'密码已重置。' },200,{'Set-Cookie':sessionCookie(token,request)});
+}

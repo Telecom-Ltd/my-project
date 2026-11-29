@@ -8,11 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Voice Reply">
   <script>
-    (() => {
-      if (!localStorage.getItem('voiceReplyUserSession')) {
-        const next = encodeURIComponent(location.pathname.split('/').pop() || 'index.html');
-        location.replace(`auth.html?next=${next}`);
-      }
+    (async () => {
+      try { const response = await fetch('/api/auth/login', { credentials: 'include' }); if (!response.ok) throw new Error('unauthorized'); }
+      catch { const next = encodeURIComponent(location.pathname.split('/').pop() || 'index.html'); location.replace(`auth.html?next=${next}`); }
     })();
   </script>
   <link rel="manifest" href="manifest.webmanifest">

@@ -1,0 +1,11 @@
+name = "voice-reply"
+compatibility_date = "2026-11-29"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "voice_reply_prod"
+database_id = "b76948a8-2e6c-4470-84bc-2afb40198be8"
+
+[vars]
+ADMIN_USERNAME = "admin"
