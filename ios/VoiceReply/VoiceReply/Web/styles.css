@@ -152,3 +152,54 @@ footer { display: flex; justify-content: space-between; gap: 20px; padding-top: 
 .light-theme textarea, .light-theme input { background: rgba(255,255,255,.72); }
 .light-theme .reply-stage { background: rgba(250,250,255,.7); }
 .light-theme .reply-bubble { color: #292348; background: linear-gradient(145deg, rgba(211, 203, 255, .8), rgba(237, 241, 255, .9)); }
+
+/* Sakura pink theme */
+:root {
+  --bg: #190d18;
+  --surface: rgba(48, 24, 45, .84);
+  --surface-solid: #30182d;
+  --surface-soft: #40203b;
+  --line: rgba(255, 193, 214, .18);
+  --line-strong: rgba(255, 193, 214, .34);
+  --text: #fff5f8;
+  --muted: #c9a7b7;
+  --muted-strong: #f0cbd8;
+  --accent: #f58eae;
+  --accent-bright: #ffb6cc;
+  --accent-soft: rgba(245, 142, 174, .16);
+  --teal: #8be1ca;
+  --shadow: 0 22px 80px rgba(32, 5, 24, .38);
+}
+body { background: radial-gradient(circle at 75% -10%, #4f243d 0, transparent 34%), var(--bg); }
+.ambient-one { background: #8d3e67; }
+.ambient-two { background: #41305e; }
+.brand-mark { background: linear-gradient(145deg, #ffb6cc, #ffd2df); }
+.primary-button { color: #421629; background: linear-gradient(100deg, #ffb0c8, #ffd1df); box-shadow: 0 8px 24px rgba(245, 142, 174, .2); }
+.copy-button { border-color: rgba(255, 174, 199, .48); color: #ffe8ef; background: rgba(245, 142, 174, .15); }
+.reply-bubble { border-color: rgba(255, 174, 199, .4); background: linear-gradient(145deg, rgba(125, 55, 89, .45), rgba(47, 27, 58, .7)); }
+.language-control { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 10px; }
+.language-control select { max-width: 72px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted-strong); background: rgba(37, 17, 34, .8); font-size: 10px; }
+.admin-link { color: var(--muted); font-size: 10px; text-decoration: none; }
+.admin-link:hover { color: var(--accent-bright); }
+.avatar-button { display: flex; align-items: center; gap: 6px; padding: 0; border: 0; color: var(--muted-strong); background: transparent; font-size: 10px; }
+.avatar-button > span:last-child { max-width: 68px; overflow: hidden; text-overflow: ellipsis; }
+#avatarPreview, .avatar-large { display: grid; place-items: center; color: #421629; font-weight: 800; background: var(--avatar-color, #f58eae); border-radius: 50%; }
+#avatarPreview { width: 25px; height: 25px; font-size: 9px; }
+.avatar-dialog { width: min(340px, calc(100% - 30px)); padding: 0; border: 1px solid var(--line-strong); border-radius: 20px; color: var(--text); background: #2c1629; box-shadow: var(--shadow); }
+.avatar-dialog::backdrop { background: rgba(12, 3, 11, .72); backdrop-filter: blur(5px); }
+.avatar-dialog form { position: relative; padding: 27px; }
+.dialog-close { position: absolute; top: 14px; right: 16px; border: 0; color: var(--muted); background: transparent; font-size: 22px; }
+.avatar-large { width: 62px; height: 62px; margin-bottom: 20px; font-size: 20px; }
+.avatar-dialog h2 { margin: 0 0 8px; font-size: 22px; }
+.dialog-copy { margin-bottom: 20px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.avatar-presets { display: flex; gap: 9px; margin: 16px 0 20px; }
+.avatar-color { width: 25px; height: 25px; border: 3px solid transparent; border-radius: 50%; background: var(--avatar-color); }
+.avatar-color.active { border-color: #fff; box-shadow: 0 0 0 2px var(--avatar-color); }
+.dialog-save { padding: 11px; }
+@media (max-width: 620px) { .language-control span { display: none; } .avatar-button > span:last-child, .admin-link { display: none; } }
+.light-theme { --bg: #fff4f7; --surface: rgba(255,255,255,.88); --surface-solid: #fff; --surface-soft: #fff0f4; --line: rgba(129, 55, 83, .14); --line-strong: rgba(129, 55, 83, .25); --text: #3b1d2e; --muted: #987181; --muted-strong: #634154; --accent: #e76792; --accent-bright: #cc4f7a; --accent-soft: rgba(231, 103, 146, .12); --shadow: 0 20px 60px rgba(145, 68, 101, .13); }
+.light-theme body { background: radial-gradient(circle at 75% -10%, #ffd9e5 0, transparent 34%), var(--bg); }
+.light-theme .ambient-one { background: #ffc0d3; }
+.light-theme .ambient-two { background: #edd5ef; }
+.light-theme textarea, .light-theme input, .light-theme .language-control select { background: rgba(255,255,255,.74); }
+.light-theme .avatar-dialog { color: var(--text); background: #fff8fa; }

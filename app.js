@@ -1,15 +1,33 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
-const toneNames = { natural: '自然', professional: '專業', warm: '親切', brief: '簡短' };
+const toneNames = {
+  'zh-Hant': { natural: '自然', professional: '專業', warm: '親切', brief: '簡短' },
+  'zh-Hans': { natural: '自然', professional: '专业', warm: '亲切', brief: '简短' },
+  en: { natural: 'Natural', professional: 'Professional', warm: 'Warm', brief: 'Brief' }
+};
 const defaultTemplates = [
-  { title: '確認時間', text: 'Sounds good! See you then.' },
-  { title: '需要改期', text: 'Could we reschedule to another time?' },
-  { title: '稍後回覆', text: 'I’m tied up right now. I’ll get back to you soon.' }
+  { id: 'confirm-time', title: '確認時間', text: 'Sounds good! See you then.' },
+  { id: 'reschedule', title: '需要改期', text: 'Could we reschedule to another time?' },
+  { id: 'reply-later', title: '稍後回覆', text: 'I’m tied up right now. I’ll get back to you soon.' }
 ];
+const translations = {
+  'zh-Hant': {
+    title: 'Voice Reply · Google Voice 回覆助手', brandSub: 'Google Voice 回覆助手', eyebrow: 'QUICK REPLY · iOS 26+', heroTitle: '把想說的話，<em>變成好回覆。</em>', heroCopy: '貼上 Google Voice 收到的訊息，選擇語氣，立即產生可複製的回覆。全程在裝置上執行，不需要登入或 API 金鑰。', processed: '今日已處理', drafts: '則回覆草稿', inputTitle: '收到的訊息', clear: '清除', incomingHelp: '貼上對方的訊息即可', contextLabel: '補充情境', optional: '選填', contextPlaceholder: '例如：我今天會晚 15 分鐘', toneLabel: '回覆語氣', generate: '生成回覆', outputTitle: '你的回覆', waiting: '等待輸入', ready: '已準備好', analyzing: '正在分析', emptyTitle: '準備好幫你回覆', emptyCopy: '左側貼上訊息後，<br>這裡會出現回覆草稿。', regenerate: '↻ 重新生成', copy: '複製回覆', copied: '已複製', voiceHint: '完成後到 Google Voice 貼上發送', openVoice: '開啟 Google Voice ↗', savedTemplates: '快速回覆', reset: '恢復預設', footerNotice: '不會自動發送訊息，送出前請自行確認內容。', privacy: '資料只留在本機', language: '語言', admin: '管理', noMessage: '請先貼上收到的訊息', copyToast: '回覆已複製到剪貼簿', templateLoaded: '已載入快速回覆範本', avatarDialogTitle: '更換頭像 ID', avatarDialogCopy: '設定一個顯示名稱或 ID，僅儲存在本機。', avatarInput: '頭像 ID', avatarPlaceholder: '例如：luna_01', save: '保存', avatarSaved: '頭像 ID 已更新', avatarInvalid: '請輸入 1–24 個字元', tone: { natural: ['自然', '像平常聊天'], professional: ['專業', '清楚有禮'], warm: ['親切', '溫暖積極'], brief: ['簡短', '直接明確'] }, templateTitles: ['確認時間', '需要改期', '稍後回覆']
+  },
+  'zh-Hans': {
+    title: 'Voice Reply · Google Voice 回复助手', brandSub: 'Google Voice 回复助手', eyebrow: 'QUICK REPLY · iOS 26+', heroTitle: '把想说的话，<em>变成好回复。</em>', heroCopy: '粘贴 Google Voice 收到的消息，选择语气，立即生成可复制的回复。全程在设备上运行，不需要登录或 API 密钥。', processed: '今日已处理', drafts: '条回复草稿', inputTitle: '收到的消息', clear: '清除', incomingHelp: '粘贴对方的消息即可', contextLabel: '补充情境', optional: '选填', contextPlaceholder: '例如：我今天会晚 15 分钟', toneLabel: '回复语气', generate: '生成回复', outputTitle: '你的回复', waiting: '等待输入', ready: '已准备好', analyzing: '正在分析', emptyTitle: '准备好帮你回复', emptyCopy: '左侧粘贴消息后，<br>这里会出现回复草稿。', regenerate: '↻ 重新生成', copy: '复制回复', copied: '已复制', voiceHint: '完成后到 Google Voice 粘贴发送', openVoice: '打开 Google Voice ↗', savedTemplates: '快速回复', reset: '恢复默认', footerNotice: '不会自动发送消息，发送前请自行确认内容。', privacy: '数据只保留在本机', language: '语言', admin: '管理', noMessage: '请先粘贴收到的消息', copyToast: '回复已复制到剪贴板', templateLoaded: '已载入快速回复模板', avatarDialogTitle: '更换头像 ID', avatarDialogCopy: '设置一个显示名称或 ID，仅储存在本机。', avatarInput: '头像 ID', avatarPlaceholder: '例如：luna_01', save: '保存', avatarSaved: '头像 ID 已更新', avatarInvalid: '请输入 1–24 个字符', tone: { natural: ['自然', '像平常聊天'], professional: ['专业', '清楚有礼'], warm: ['亲切', '温暖积极'], brief: ['简短', '直接明确'] }, templateTitles: ['确认时间', '需要改期', '稍后回复']
+  },
+  en: {
+    title: 'Voice Reply · Google Voice Reply Helper', brandSub: 'Google Voice Reply Helper', eyebrow: 'QUICK REPLY · iOS 26+', heroTitle: 'Turn what you mean into <em>a better reply.</em>', heroCopy: 'Paste a Google Voice message, choose a tone, and generate a copy-ready reply. Everything runs on this device—no login or API key required.', processed: 'PROCESSED TODAY', drafts: 'reply drafts', inputTitle: 'Incoming message', clear: 'Clear', incomingHelp: 'Paste the message you received', contextLabel: 'Extra context', optional: 'optional', contextPlaceholder: 'Example: I will be 15 minutes late', toneLabel: 'Reply tone', generate: 'Generate reply', outputTitle: 'Your reply', waiting: 'Waiting for input', ready: 'Ready', analyzing: 'Analyzing', emptyTitle: 'Ready to help you reply', emptyCopy: 'Paste a message on the left,<br>and your draft will appear here.', regenerate: '↻ Regenerate', copy: 'Copy reply', copied: 'Copied', voiceHint: 'Paste into Google Voice to send', openVoice: 'Open Google Voice ↗', savedTemplates: 'QUICK REPLIES', reset: 'Reset defaults', footerNotice: 'Messages are never sent automatically. Review before sending.', privacy: 'Data stays on this device', language: 'Language', admin: 'Admin', noMessage: 'Paste an incoming message first', copyToast: 'Reply copied to clipboard', templateLoaded: 'Quick reply template loaded', avatarDialogTitle: 'Change profile ID', avatarDialogCopy: 'Set a display name or ID. It is stored only on this device.', avatarInput: 'Profile ID', avatarPlaceholder: 'Example: luna_01', save: 'Save', avatarSaved: 'Profile ID updated', avatarInvalid: 'Enter 1–24 characters', tone: { natural: ['Natural', 'Like everyday chat'], professional: ['Professional', 'Clear and polite'], warm: ['Warm', 'Friendly and positive'], brief: ['Brief', 'Direct and clear'] }, templateTitles: ['Confirm time', 'Reschedule', 'Reply later'] }
+};
+
+let currentLocale = localStorage.getItem('voiceReplyLocale') || 'zh-Hant';
 let selectedTone = localStorage.getItem('voiceReplyTone') || 'natural';
 let lastReply = '';
+let remoteTemplates = null;
 let toastTimer;
+const config = window.VOICE_REPLY_CONFIG || { apiEnabled: false, apiBase: '' };
 
 const incoming = $('#incomingMessage');
 const context = $('#contextInput');
@@ -23,143 +41,38 @@ const statusLabel = $('#statusLabel');
 const toneValue = $('#toneValue');
 const replyToneLabel = $('#replyToneLabel');
 const replyCount = $('#replyCount');
-
+function tr() { return translations[currentLocale] || translations.en; }
 function escapeText(value) { return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[char])); }
-function showToast(message) {
-  const toast = $('#toast');
-  toast.textContent = message;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
-}
+function showToast(message) { const toast = $('#toast'); toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2400); }
 function updateCount() { $('#inputCount').textContent = `${incoming.value.length} / 1000`; }
-function setTone(tone) {
-  selectedTone = tone;
-  localStorage.setItem('voiceReplyTone', tone);
-  toneValue.textContent = toneNames[tone];
-  $$('.tone-option').forEach((button) => {
-    const active = button.dataset.tone === tone;
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-checked', String(active));
-  });
+function setTone(tone) { selectedTone = tone; localStorage.setItem('voiceReplyTone', tone); toneValue.textContent = tr().tone[tone][0]; $$('.tone-option').forEach((button) => { const active = button.dataset.tone === tone; button.classList.toggle('active', active); button.setAttribute('aria-checked', String(active)); button.querySelector('span').textContent = tr().tone[button.dataset.tone][0]; button.querySelector('small').textContent = tr().tone[button.dataset.tone][1]; }); }
+function applyLocale(locale) {
+  currentLocale = translations[locale] ? locale : 'en'; localStorage.setItem('voiceReplyLocale', currentLocale); const x = tr();
+  document.documentElement.lang = currentLocale; document.title = x.title; $('#languageSelect').value = currentLocale;
+  $('.brand small').textContent = x.brandSub; $('.hero .eyebrow').textContent = x.eyebrow; $('.hero h1').innerHTML = x.heroTitle; $('.hero-copy').textContent = x.heroCopy; $('.hero-card-label').textContent = x.processed; $('.hero-card span:last-child').textContent = x.drafts;
+  $('.input-panel .panel-heading h2').textContent = x.inputTitle; $('#clearInput').textContent = x.clear; $('.field-meta span:first-child').textContent = x.incomingHelp; $('.context-block .field-label > span').innerHTML = `${x.contextLabel} <small>${x.optional}</small>`; $('#contextInput').placeholder = x.contextPlaceholder; $('.tone-block .field-label > span:first-child').textContent = x.toneLabel; $('.output-panel .panel-heading h2').textContent = x.outputTitle; $('#generateButton span').textContent = x.generate; $('#regenerateButton').textContent = x.regenerate; $('#copyButton span').textContent = lastReply ? x.copy : x.copy; $('.empty-state h3').textContent = x.emptyTitle; $('.empty-state p').innerHTML = x.emptyCopy; $('.voice-link span').textContent = x.voiceHint; $('.voice-link a').textContent = x.openVoice; $('.section-heading h2').textContent = x.savedTemplates; $('#resetTemplates').textContent = x.reset; $('footer span:last-child').textContent = x.footerNotice; $('#privacyLabel').textContent = x.privacy; $('#languageLabel').textContent = x.language; $('.admin-link').textContent = x.admin;
+  $('#avatarDialogTitle').textContent = x.avatarDialogTitle; $('#avatarDialogCopy').textContent = x.avatarDialogCopy; $('#avatarInputLabel').textContent = x.avatarInput; $('#avatarIdInput').placeholder = x.avatarPlaceholder; $('#avatarSaveButton').textContent = x.save;
+  statusLabel.textContent = lastReply ? x.ready : x.waiting; setTone(selectedTone); renderTemplates();
 }
 function normalize(text) { return text.toLowerCase().replace(/[^a-z0-9\s]/g, ' '); }
 function hasAny(text, words) { return words.some((word) => text.includes(word)); }
-function detectIntent(message) {
-  const text = normalize(message);
-  if (hasAny(text, ['thank', 'thanks', 'appreciate'])) return 'thanks';
-  if (hasAny(text, ['sorry', 'apolog'])) return 'apology';
-  if (hasAny(text, ['when', 'what time', 'available', 'free', 'schedule', 'meet', 'meeting', 'tomorrow', 'today'])) return 'time';
-  if (hasAny(text, ['can you', 'could you', 'would you', 'please', 'send', 'call', 'let me know'])) return 'request';
-  if (message.includes('?') || hasAny(text, ['are you', 'do you', 'did you', 'will you', 'is it'])) return 'question';
-  return 'general';
-}
-function getContextTail() {
-  const value = context.value.trim();
-  return value ? ` ${value.replace(/[.!?]+$/, '')}.` : '';
-}
-function createReply(message, tone) {
-  const intent = detectIntent(message);
-  const tail = getContextTail();
-  const replies = {
-    natural: {
-      thanks: 'Of course! Happy to help.',
-      apology: 'No worries at all—thanks for letting me know.',
-      time: `That works for me. What time would you prefer?${tail}`,
-      request: `Sure, I can take care of that.${tail}`,
-      question: `Let me check and get back to you shortly.${tail}`,
-      general: `Thanks for reaching out! I’ll get back to you soon.${tail}`
-    },
-    professional: {
-      thanks: 'You’re very welcome. Please let me know if anything else comes up.',
-      apology: 'No problem, and thank you for the update.',
-      time: `That time works for me. Please confirm the exact time you prefer.${tail}`,
-      request: `Certainly. I’ll take care of that and follow up shortly.${tail}`,
-      question: `Thank you for your message. I’ll confirm the details and reply shortly.${tail}`,
-      general: `Thank you for reaching out. I’ll review this and follow up shortly.${tail}`
-    },
-    warm: {
-      thanks: 'You’re so welcome! Glad I could help 😊',
-      apology: 'No worries at all! Thanks for keeping me posted.',
-      time: `That sounds great! What time works best for you?${tail}`,
-      request: `Absolutely—I’d be happy to help!${tail}`,
-      question: `Great question! Let me check and I’ll get back to you soon.${tail}`,
-      general: `So nice to hear from you! I’ll get back to you soon.${tail}`
-    },
-    brief: {
-      thanks: 'You’re welcome!',
-      apology: 'No worries.',
-      time: `That works. What time?${tail}`,
-      request: `Sure, will do.${tail}`,
-      question: `I’ll check and let you know.${tail}`,
-      general: `Thanks—I’ll get back to you soon.${tail}`
-    }
-  };
-  return replies[tone][intent];
-}
-function setLoading(isLoading) {
-  generateButton.classList.toggle('loading', isLoading);
-  generateButton.querySelector('span').textContent = isLoading ? '正在生成' : '生成回覆';
-  generateButton.disabled = isLoading;
-  regenerateButton.disabled = isLoading || !lastReply;
-}
-function renderReply(reply) {
-  lastReply = reply;
-  emptyState.classList.add('hidden');
-  replyContent.classList.remove('hidden');
-  replyBubble.textContent = reply;
-  replyToneLabel.textContent = `${toneNames[selectedTone]}語氣`;
-  statusLabel.textContent = '已準備好';
-  statusLabel.classList.add('ready');
-  copyButton.disabled = false;
-  regenerateButton.disabled = false;
-  const count = Number(localStorage.getItem('voiceReplyCount') || 0) + 1;
-  localStorage.setItem('voiceReplyCount', count);
-  replyCount.textContent = count;
-}
-function generate() {
-  const message = incoming.value.trim();
-  if (!message) { incoming.focus(); showToast('請先貼上收到的訊息'); return; }
-  setLoading(true);
-  statusLabel.textContent = '正在分析';
-  statusLabel.classList.remove('ready');
-  window.setTimeout(() => { renderReply(createReply(message, selectedTone)); setLoading(false); }, 420);
-}
-async function copyReply() {
-  if (!lastReply) return;
-  try { await navigator.clipboard.writeText(lastReply); }
-  catch { const temp = document.createElement('textarea'); temp.value = lastReply; document.body.appendChild(temp); temp.select(); document.execCommand('copy'); temp.remove(); }
-  copyButton.querySelector('span').textContent = '已複製';
-  showToast('回覆已複製到剪貼簿');
-  setTimeout(() => { copyButton.querySelector('span').textContent = '複製回覆'; }, 1800);
-}
-function renderTemplates() {
-  let templates;
-  try { templates = JSON.parse(localStorage.getItem('voiceReplyTemplates')) || defaultTemplates; } catch { templates = defaultTemplates; }
-  $('#templateGrid').innerHTML = templates.map((template) => `<button class="template-card" type="button" data-template="${escapeText(template.text)}"><strong>${escapeText(template.title)}</strong><p>${escapeText(template.text)}</p></button>`).join('');
-  $$('.template-card').forEach((card) => card.addEventListener('click', () => { incoming.value = card.dataset.template; updateCount(); incoming.focus(); showToast('已載入快速回覆範本'); }));
-}
-function resetTemplates() { localStorage.removeItem('voiceReplyTemplates'); renderTemplates(); showToast('已恢復預設範本'); }
-function toggleTheme() {
-  document.body.classList.toggle('light-theme');
-  const light = document.body.classList.contains('light-theme');
-  localStorage.setItem('voiceReplyTheme', light ? 'light' : 'dark');
-  $('#themeToggle').textContent = light ? '☾' : '☼';
-}
+function detectIntent(message) { const text = normalize(message); if (hasAny(text, ['thank', 'thanks', 'appreciate'])) return 'thanks'; if (hasAny(text, ['sorry', 'apolog'])) return 'apology'; if (hasAny(text, ['when', 'what time', 'available', 'free', 'schedule', 'meet', 'meeting', 'tomorrow', 'today'])) return 'time'; if (hasAny(text, ['can you', 'could you', 'would you', 'please', 'send', 'call', 'let me know'])) return 'request'; if (message.includes('?') || hasAny(text, ['are you', 'do you', 'did you', 'will you', 'is it'])) return 'question'; return 'general'; }
+function getContextTail() { const value = context.value.trim(); return value ? ` ${value.replace(/[.!?]+$/, '')}.` : ''; }
+function createReply(message, tone) { const intent = detectIntent(message); const tail = getContextTail(); const replies = { natural: { thanks: 'Of course! Happy to help.', apology: 'No worries at all—thanks for letting me know.', time: `That works for me. What time would you prefer?${tail}`, request: `Sure, I can take care of that.${tail}`, question: `Let me check and get back to you shortly.${tail}`, general: `Thanks for reaching out! I’ll get back to you soon.${tail}` }, professional: { thanks: 'You’re very welcome. Please let me know if anything else comes up.', apology: 'No problem, and thank you for the update.', time: `That time works for me. Please confirm the exact time you prefer.${tail}`, request: `Certainly. I’ll take care of that and follow up shortly.${tail}`, question: `Thank you for your message. I’ll confirm the details and reply shortly.${tail}`, general: `Thank you for reaching out. I’ll review this and follow up shortly.${tail}` }, warm: { thanks: 'You’re so welcome! Glad I could help 😊', apology: 'No worries at all! Thanks for keeping me posted.', time: `That sounds great! What time works best for you?${tail}`, request: `Absolutely—I’d be happy to help!${tail}`, question: `Great question! Let me check and I’ll get back to you soon.${tail}`, general: `So nice to hear from you! I’ll get back to you soon.${tail}` }, brief: { thanks: 'You’re welcome!', apology: 'No worries.', time: `That works. What time?${tail}`, request: `Sure, will do.${tail}`, question: `I’ll check and let you know.${tail}`, general: `Thanks—I’ll get back to you soon.${tail}` } }; return replies[tone][intent]; }
+function setLoading(isLoading) { generateButton.classList.toggle('loading', isLoading); generateButton.querySelector('span').textContent = isLoading ? (currentLocale === 'en' ? 'Generating' : '正在生成') : tr().generate; generateButton.disabled = isLoading; regenerateButton.disabled = isLoading || !lastReply; }
+function renderReply(reply) { lastReply = reply; emptyState.classList.add('hidden'); replyContent.classList.remove('hidden'); replyBubble.textContent = reply; replyToneLabel.textContent = `${tr().tone[selectedTone][0]}${currentLocale === 'en' ? ' tone' : '語氣'}`; statusLabel.textContent = tr().ready; statusLabel.classList.add('ready'); copyButton.disabled = false; regenerateButton.disabled = false; const count = Number(localStorage.getItem('voiceReplyCount') || 0) + 1; localStorage.setItem('voiceReplyCount', count); replyCount.textContent = count; recordMetric('generate'); }
+function recordMetric(type) { if (!config.apiEnabled || !config.apiBase) return; fetch(`${config.apiBase.replace(/\/$/, '')}/api/events`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type, locale: currentLocale, tone: selectedTone }) }).catch(() => {}); }
+function generate() { const message = incoming.value.trim(); if (!message) { incoming.focus(); showToast(tr().noMessage); return; } setLoading(true); statusLabel.textContent = tr().analyzing; statusLabel.classList.remove('ready'); window.setTimeout(() => { renderReply(createReply(message, selectedTone)); setLoading(false); }, 420); }
+async function copyReply() { if (!lastReply) return; try { await navigator.clipboard.writeText(lastReply); } catch { const temp = document.createElement('textarea'); temp.value = lastReply; document.body.appendChild(temp); temp.select(); document.execCommand('copy'); temp.remove(); } copyButton.querySelector('span').textContent = tr().copied; showToast(tr().copyToast); setTimeout(() => { copyButton.querySelector('span').textContent = tr().copy; }, 1800); recordMetric('copy'); }
+function getLocalTemplates() { try { return JSON.parse(localStorage.getItem('voiceReplyTemplates')) || defaultTemplates; } catch { return defaultTemplates; } }
+function renderTemplates() { const templates = remoteTemplates || getLocalTemplates(); $('#templateGrid').innerHTML = templates.map((template, index) => `<button class="template-card" type="button" data-template="${escapeText(template.text)}"><strong>${escapeText(template.title || tr().templateTitles[index] || 'Template')}</strong><p>${escapeText(template.text)}</p></button>`).join(''); $$('.template-card').forEach((card) => card.addEventListener('click', () => { incoming.value = card.dataset.template; updateCount(); incoming.focus(); showToast(tr().templateLoaded); })); }
+function resetTemplates() { localStorage.removeItem('voiceReplyTemplates'); remoteTemplates = null; renderTemplates(); showToast(tr().reset); }
+async function syncPublicConfig() { if (!config.apiEnabled || !config.apiBase) return; try { const response = await fetch(`${config.apiBase.replace(/\/$/, '')}/api/public-config`); if (!response.ok) return; const data = await response.json(); if (Array.isArray(data.templates) && data.templates.length) { remoteTemplates = data.templates; renderTemplates(); } } catch {} }
+function toggleTheme() { document.body.classList.toggle('light-theme'); const light = document.body.classList.contains('light-theme'); localStorage.setItem('voiceReplyTheme', light ? 'light' : 'dark'); $('#themeToggle').textContent = light ? '☾' : '☼'; }
+function initials(value) { const chars = Array.from((value || 'VR').trim()); return (chars.slice(0, 2).join('') || 'VR').toUpperCase(); }
+function applyAvatar() { const id = localStorage.getItem('voiceReplyAvatarId') || 'guest'; const color = localStorage.getItem('voiceReplyAvatarColor') || '#f58eae'; $('#avatarPreview').textContent = initials(id); $('#avatarIdDisplay').textContent = id; $('#avatarLarge').textContent = initials(id); $('#avatarPreview').style.setProperty('--avatar-color', color); $('#avatarLarge').style.setProperty('--avatar-color', color); $$('.avatar-color').forEach((button) => button.classList.toggle('active', button.dataset.color === color)); }
+function initAvatar() { const dialog = $('#avatarDialog'); $('#avatarButton').addEventListener('click', () => { $('#avatarIdInput').value = localStorage.getItem('voiceReplyAvatarId') || 'guest'; dialog.showModal(); }); $$('.avatar-color').forEach((button) => button.addEventListener('click', () => { localStorage.setItem('voiceReplyAvatarColor', button.dataset.color); applyAvatar(); })); $('#avatarForm').addEventListener('submit', (event) => { event.preventDefault(); const value = $('#avatarIdInput').value.trim(); if (!value || value.length > 24) { showToast(tr().avatarInvalid); return; } localStorage.setItem('voiceReplyAvatarId', value); applyAvatar(); dialog.close(); showToast(tr().avatarSaved); }); applyAvatar(); }
 
-incoming.addEventListener('input', updateCount);
-$$('.tone-option').forEach((button) => button.addEventListener('click', () => setTone(button.dataset.tone)));
-generateButton.addEventListener('click', generate);
-regenerateButton.addEventListener('click', generate);
-copyButton.addEventListener('click', copyReply);
-$('#clearInput').addEventListener('click', () => { incoming.value = ''; updateCount(); incoming.focus(); });
-$('#clearContext').addEventListener('click', () => { context.value = ''; context.focus(); });
-$('#resetTemplates').addEventListener('click', resetTemplates);
-$('#themeToggle').addEventListener('click', toggleTheme);
-incoming.addEventListener('keydown', (event) => { if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') generate(); });
-document.addEventListener('keydown', (event) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'c' && lastReply && document.activeElement !== incoming) copyReply(); });
+incoming.addEventListener('input', updateCount); $$('.tone-option').forEach((button) => button.addEventListener('click', () => setTone(button.dataset.tone))); generateButton.addEventListener('click', generate); regenerateButton.addEventListener('click', generate); copyButton.addEventListener('click', copyReply); $('#clearInput').addEventListener('click', () => { incoming.value = ''; updateCount(); incoming.focus(); }); $('#clearContext').addEventListener('click', () => { context.value = ''; context.focus(); }); $('#resetTemplates').addEventListener('click', resetTemplates); $('#themeToggle').addEventListener('click', toggleTheme); $('#languageSelect').addEventListener('change', (event) => applyLocale(event.target.value)); incoming.addEventListener('keydown', (event) => { if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') generate(); }); document.addEventListener('keydown', (event) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'c' && lastReply && document.activeElement !== incoming) copyReply(); });
 
-if (localStorage.getItem('voiceReplyTheme') === 'light') toggleTheme();
-setTone(selectedTone);
-replyCount.textContent = localStorage.getItem('voiceReplyCount') || '0';
-renderTemplates();
+if (localStorage.getItem('voiceReplyTheme') === 'light') toggleTheme(); replyCount.textContent = localStorage.getItem('voiceReplyCount') || '0'; initAvatar(); applyLocale(currentLocale); syncPublicConfig();

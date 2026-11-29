@@ -1,0 +1,13 @@
+{
+  "settings": {
+    "appName": "Voice Reply",
+    "defaultTone": "natural",
+    "allowAnonymousMetrics": true
+  },
+  "templates": [
+    { "id": "confirm-time", "title": "確認時間", "text": "Sounds good! See you then.", "enabled": true },
+    { "id": "reschedule", "title": "需要改期", "text": "Could we reschedule to another time?", "enabled": true },
+    { "id": "reply-later", "title": "稍後回覆", "text": "I’m tied up right now. I’ll get back to you soon.", "enabled": true }
+  ],
+  "events": []
+}

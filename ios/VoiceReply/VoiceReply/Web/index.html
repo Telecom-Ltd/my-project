@@ -23,7 +23,10 @@
         <span><strong>Voice Reply</strong><small>Google Voice 回覆助手</small></span>
       </a>
       <div class="top-actions">
-        <span class="privacy-pill"><i></i>資料只留在本機</span>
+        <span class="privacy-pill"><i></i><span id="privacyLabel">資料只留在本機</span></span>
+        <label class="language-control" for="languageSelect"><span id="languageLabel">語言</span><select id="languageSelect" aria-label="選擇語言"><option value="zh-Hant">繁體</option><option value="zh-Hans">简体</option><option value="en">English</option></select></label>
+        <button class="avatar-button" id="avatarButton" type="button" aria-label="更換頭像 ID"><span id="avatarPreview">VR</span><span id="avatarIdDisplay">guest</span></button>
+        <a class="admin-link" href="admin.html">管理</a>
         <button class="icon-button" id="themeToggle" type="button" aria-label="切換顏色主題">☼</button>
       </div>
     </header>
@@ -100,6 +103,25 @@
     <footer><span>Voice Reply · v1.0</span><span>不會自動發送訊息，送出前請自行確認內容。</span></footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="avatar-dialog" id="avatarDialog">
+    <form method="dialog" id="avatarForm">
+      <button class="dialog-close" value="cancel" aria-label="关闭">×</button>
+      <div class="avatar-large" id="avatarLarge">VR</div>
+      <p class="eyebrow">PROFILE ID</p>
+      <h2 id="avatarDialogTitle">更换头像 ID</h2>
+      <p class="dialog-copy" id="avatarDialogCopy">设置一个显示名称或 ID，仅储存在本机。</p>
+      <label class="field-label" for="avatarIdInput"><span id="avatarInputLabel">头像 ID</span></label>
+      <input id="avatarIdInput" maxlength="24" pattern="[A-Za-z0-9_\-一-鿿 ]+" placeholder="例如：luna_01" autocomplete="nickname">
+      <div class="avatar-presets" aria-label="头像颜色">
+        <button type="button" class="avatar-color active" data-color="#f58eae" style="--avatar-color:#f58eae"></button>
+        <button type="button" class="avatar-color" data-color="#d68cff" style="--avatar-color:#d68cff"></button>
+        <button type="button" class="avatar-color" data-color="#7bdcca" style="--avatar-color:#7bdcca"></button>
+        <button type="button" class="avatar-color" data-color="#ffbd72" style="--avatar-color:#ffbd72"></button>
+      </div>
+      <button class="primary-button dialog-save" id="avatarSaveButton" value="save" type="submit">保存</button>
+    </form>
+  </dialog>
+  <script src="config.js"></script>
   <script src="app.js" defer></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
