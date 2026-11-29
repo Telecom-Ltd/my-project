@@ -56,6 +56,14 @@
       </div>
     </section>
 
+    <section class="ad-slot ad-slot-top" data-ad-slot="top" aria-label="广告位">
+      <div><span class="ad-kicker">SPONSORED</span><strong data-ad-title>让更多人发现 Voice Reply</strong><p data-ad-copy>品牌、工具与创作者合作展示位，联系管理员了解投放方式。</p></div><a data-ad-link href="#">了解合作 ↗</a>
+    </section>
+
+    <section class="member-section hidden" id="memberSection" aria-label="会员等级与积分">
+      <div class="member-badge">✦</div><div class="member-main"><div class="member-heading"><div><span class="eyebrow">MEMBER CENTER</span><h2><span id="memberName">用户</span> 的成长中心</h2></div><strong id="memberLevel">Lv.1 · 新芽</strong></div><div class="member-progress"><div><span id="memberPoints">0 积分</span><span id="memberProgressText">继续使用即可升级</span></div><div class="progress-track"><i id="memberProgressBar"></i></div></div><small>生成回复、复制内容、发表评论都可获得积分；每日有上限，积分仅保存在当前设备。</small></div>
+    </section>
+
     <section class="workspace-grid">
       <div class="panel input-panel">
         <div class="panel-heading">
@@ -105,6 +113,16 @@
         </div>
         <div class="voice-link"><span>完成后到 Google Voice 粘贴发送</span><a id="openVoiceLink" href="voice.html">带回复打开 Google Voice ↗</a></div>
       </div>
+    </section>
+
+    <section class="news-section" id="newsSection">
+      <div class="section-heading"><div><p class="eyebrow">DOMESTIC TOPICS</p><h2>国内热门话题</h2></div><button class="text-button" id="refreshNews" type="button">刷新</button></div>
+      <p class="section-note">新闻标题来自公开 RSS；评论仅保存在当前浏览器，发布前请遵守法律法规并理性讨论。</p>
+      <div class="news-grid" id="newsGrid"><p class="muted">正在加载热门话题…</p></div>
+    </section>
+
+    <section class="ad-slot ad-slot-bottom" data-ad-slot="bottom" aria-label="广告位">
+      <div><span class="ad-kicker">PARTNER</span><strong data-ad-title>合作推广位</strong><p data-ad-copy>品牌、工具与创作者合作展示位，联系管理员了解投放方式。</p></div><a data-ad-link href="#">了解合作 ↗</a>
     </section>
 
     <section class="templates-section">
@@ -171,6 +189,8 @@
   </dialog>
   <script src="config.js"></script>
   <script src="audit-client.js"></script>
+  <script src="member.js" defer></script>
+  <script src="news.js" defer></script>
   <script src="app.js" defer></script>
   <script src="account.js" defer></script>
   <script>

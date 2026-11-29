@@ -339,3 +339,45 @@ button, a, select, input[type="color"] { -webkit-tap-highlight-color: transparen
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Community, membership and sponsor surfaces */
+.ad-slot { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:20px; padding:15px 18px; border:1px solid rgba(255,193,214,.18); border-radius:16px; background:linear-gradient(110deg,rgba(245,142,174,.1),rgba(44,25,54,.56)); }
+.ad-slot.ad-disabled { display:none; }
+.ad-slot strong,.ad-slot p { display:block; }
+.ad-slot strong { margin-top:4px; color:var(--muted-strong); font-size:13px; }
+.ad-slot p { margin:5px 0 0; color:var(--muted); font-size:10px; }
+.ad-slot a { flex:0 0 auto; color:var(--accent-bright); font-size:11px; text-decoration:none; }
+.ad-kicker { color:var(--accent-bright); font-size:9px; letter-spacing:.15em; }
+.member-section { display:flex; gap:15px; align-items:flex-start; margin-top:20px; padding:18px 20px; border:1px solid rgba(255,193,214,.22); border-radius:18px; background:linear-gradient(120deg,rgba(245,142,174,.15),rgba(42,29,64,.65)); }
+.member-badge { display:grid; place-items:center; flex:0 0 42px; height:42px; border-radius:13px; color:#421629; background:linear-gradient(145deg,#ffacc6,#ffe0e9); font-size:20px; }
+.member-main { flex:1; min-width:0; }
+.member-heading,.member-progress>div:first-child { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.member-heading h2 { margin:4px 0 0; font-size:17px; }
+.member-heading>strong { color:var(--accent-bright); font-size:12px; white-space:nowrap; }
+.member-progress { margin-top:13px; }
+.member-progress>div:first-child { color:var(--muted); font-size:10px; }
+.member-progress>div:first-child span:first-child { color:var(--text); font-weight:700; }
+.progress-track { height:7px; margin-top:8px; overflow:hidden; border-radius:99px; background:rgba(255,255,255,.08); }
+.progress-track i { display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--accent),var(--accent-bright)); transition:width .35s ease; }
+.member-main>small { display:block; margin-top:11px; color:var(--muted); font-size:10px; line-height:1.5; }
+.news-section { margin-top:58px; }
+.section-note { margin:-7px 0 15px; color:var(--muted); font-size:10px; line-height:1.6; }
+.news-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.news-card { display:flex; gap:12px; padding:16px; border:1px solid var(--line); border-radius:15px; background:rgba(18,23,42,.54); }
+.news-number { color:var(--accent-bright); font-size:11px; font-weight:700; }
+.news-card-main { min-width:0; flex:1; }
+.news-meta,.comment-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--muted); font-size:9px; }
+.news-card h3 { margin:8px 0 6px; color:var(--muted-strong); font-size:13px; line-height:1.5; }
+.news-source { color:var(--accent-bright); font-size:10px; text-decoration:none; }
+.comment-panel { margin-top:13px; padding-top:11px; border-top:1px solid var(--line); }
+.comment-heading strong { color:var(--text); font-size:10px; }
+.comment-list { margin:7px 0; }
+.comment-empty { margin:0; color:var(--muted); font-size:10px; }
+.comment-row { display:grid; grid-template-columns:auto 1fr; gap:3px 7px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.06); font-size:10px; }
+.comment-row strong { color:var(--accent-bright); }
+.comment-row span { color:var(--muted-strong); line-height:1.45; }
+.comment-row small { grid-column:2; color:var(--muted); font-size:8px; }
+.comment-form { display:flex; gap:6px; margin-top:8px; }
+.comment-form input { min-width:0; margin:0; padding:8px 9px; font-size:11px; }
+.comment-form button { flex:0 0 auto; padding:7px 9px; border:0; border-radius:8px; color:#421629; background:linear-gradient(100deg,var(--pink),var(--pink2)); font-size:10px; font-weight:700; }
+@media(max-width:767px){.ad-slot{align-items:flex-start;flex-direction:column;gap:9px}.news-grid{grid-template-columns:1fr}.member-section{padding:15px}.member-heading{align-items:flex-start;flex-direction:column;gap:5px}}

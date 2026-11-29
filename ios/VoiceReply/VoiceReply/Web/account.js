@@ -8,7 +8,7 @@
   const validPassword = (value) => value.length === 6;
   const audit = (action) => window.VoiceReplyAuditClient?.log(action, readSession()?.username || null);
   function resetLocalUserData(username) {
-    ['voiceReplyEvents','voiceReplyAuditLog','voiceReplyAIConfig','voiceReplyPending','voiceReplyCount','voiceReplyTone','voiceReplyLocale','voiceReplyGradient','voiceReplyAvatar','voiceReplyTheme'].forEach((key) => localStorage.removeItem(key));
+    ['voiceReplyEvents','voiceReplyAuditLog','voiceReplyAIConfig','voiceReplyPending','voiceReplyCount','voiceReplyTone','voiceReplyLocale','voiceReplyGradient','voiceReplyAvatar','voiceReplyTheme','voiceReplyNewsItems','voiceReplyNewsComments','voiceReplyPointLedger'].forEach((key) => localStorage.removeItem(key));
     audit('account-delete');
     localStorage.removeItem(SESSION_KEY);
     localStorage.removeItem('voiceReplyAuditConsent');
