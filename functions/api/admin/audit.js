@@ -1,5 +1,5 @@
-import { error, json } from '../../../_lib/response.js';
-import { ensureTables, getUser } from '../../../_lib/auth.js';
+import { error, json } from '../../_lib/response.js';
+import { ensureTables, getUser } from '../../_lib/auth.js';
 export async function onRequestGet({ request, env }) {
   await ensureTables(env); const user = await getUser(request, env); if (!user || user.role !== 'admin') return error('没有管理权限。', 403);
   const url = new URL(request.url); const limit = Math.min(500, Math.max(1, Number(url.searchParams.get('limit')) || 100)); const q = String(url.searchParams.get('q') || '').trim();

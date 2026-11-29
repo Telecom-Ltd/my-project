@@ -1,5 +1,5 @@
-import { body, error, json, now } from '../../../_lib/response.js';
-import { audit, ensureTables, getUser, hashPassword, validatePassword, validateUsername } from '../../../_lib/auth.js';
+import { body, error, json, now } from '../../_lib/response.js';
+import { audit, ensureTables, getUser, hashPassword, validatePassword, validateUsername } from '../../_lib/auth.js';
 
 async function admin(request, env) { await ensureTables(env); const user = await getUser(request, env); if (!user) return { error: error('请先登录管理帐号。', 401) }; if (user.role !== 'admin') return { error: error('没有管理权限。', 403) }; return { user }; }
 export async function onRequestGet({ request, env }) {
