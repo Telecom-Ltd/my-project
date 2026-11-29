@@ -122,6 +122,13 @@
       </div>
     </section>
 
+    <section class="links-section" id="linksSection">
+      <div class="section-heading"><div><p class="eyebrow">LINK REVIEW BOARD</p><h2>VPS 资源链接</h2></div></div>
+      <p class="section-note">社区提交的 VPS、运维和网络资源链接，审核通过后公开。链接下方支持文字与 Emoji 评论。</p>
+      <form class="link-submit-form" id="linkSubmitForm"><input name="title" maxlength="80" placeholder="链接标题，例如：VPS 监控面板" required><input name="url" type="url" placeholder="https://example.com" required><input name="description" maxlength="240" placeholder="简短说明（可选）"><button class="primary-button" type="submit">提交审核</button><span id="linkSubmitMessage"></span></form>
+      <div class="link-grid" id="linkGrid"><p class="muted">正在加载已通过审核的链接…</p></div>
+    </section>
+
     <section class="news-section" id="newsSection">
       <div class="section-heading"><div><p class="eyebrow">DOMESTIC TOPICS</p><h2>国内热门话题</h2></div><button class="text-button" id="refreshNews" type="button">刷新</button></div>
       <p class="section-note">新闻标题来自公开 RSS；评论仅保存在当前浏览器，发布前请遵守法律法规并理性讨论。</p>
@@ -154,9 +161,11 @@
   <dialog class="account-dialog" id="accountDialog">
     <form method="dialog" id="accountForm">
       <button class="dialog-close" value="cancel" type="submit" aria-label="关闭">×</button>
-      <p class="eyebrow">ACCOUNT SETTINGS</p><h2>帐号设置</h2><p class="dialog-copy">修改后立即生效。帐号仅允许 3–6 个英文字母，且不可与其他帐号重复。</p>
+      <p class="eyebrow">ACCOUNT SETTINGS</p><h2>帐号设置</h2><p class="dialog-copy">用户 ID、昵称和头像可自定义；帐号和密码修改后立即生效。</p>
+      <label>用户 ID<input id="accountUserId" readonly></label>
+      <label>昵称<input id="accountNickname" maxlength="40" placeholder="例如：夜航船"></label>
       <label>当前帐号<input id="accountUsername" readonly></label>
-      <label>新帐号<input id="newUsername" minlength="3" maxlength="6" pattern="[A-Za-z]{3,6}" placeholder="留空表示不修改"></label>
+      <label>新帐号<input id="newUsername" minlength="3" maxlength="24" pattern="[A-Za-z]{3,24}" placeholder="留空表示不修改"></label>
       <label>新密码<input id="newPassword" type="password" minlength="6" maxlength="6" pattern=".{6}" placeholder="留空表示不修改"></label>
       <label>确认新密码<input id="confirmNewPassword" type="password" minlength="6" maxlength="6" pattern=".{6}" placeholder="修改密码时必填"></label>
       <div id="accountMessage" class="account-message"></div>
@@ -184,7 +193,9 @@
       <h2 id="avatarDialogTitle">更换头像 ID</h2>
       <p class="dialog-copy" id="avatarDialogCopy">设置一个显示名称或 ID，仅储存在本机。</p>
       <label class="field-label" for="avatarIdInput"><span id="avatarInputLabel">头像 ID</span></label>
-      <input id="avatarIdInput" maxlength="24" pattern="[A-Za-z0-9_\-一-鿿 ]+" placeholder="例如：luna_01" autocomplete="nickname">
+      <input id="avatarIdInput" maxlength="40" pattern="[A-Za-z0-9_\-一-鿿 ]+" placeholder="例如：luna_01" autocomplete="nickname">
+      <label class="field-label" for="avatarUrlInput"><span>头像图片 URL（可选）</span></label>
+      <input id="avatarUrlInput" type="url" maxlength="500" placeholder="https://example.com/avatar.png" autocomplete="url">
       <div class="avatar-presets" aria-label="头像颜色">
         <button type="button" class="avatar-color active" data-color="#f58eae" style="--avatar-color:#f58eae"></button>
         <button type="button" class="avatar-color" data-color="#d68cff" style="--avatar-color:#d68cff"></button>
@@ -197,6 +208,7 @@
   <script src="config.js"></script>
   <script src="audit-client.js"></script>
   <script src="member.js?v=10" defer></script>
+  <script src="links.js?v=10" defer></script>
   <script src="news.js?v=10" defer></script>
   <script src="app.js?v=10" defer></script>
   <script src="account.js?v=10" defer></script>

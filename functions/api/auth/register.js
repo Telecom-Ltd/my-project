@@ -10,6 +10,6 @@ export async function onRequestPost({ request, env }) {
   const { hash, salt } = await hashPassword(password); const code = recoveryCode(); const codeHash = await digest(code); const at = now();
   const result = await env.DB.prepare(`INSERT INTO users(username,password_hash,password_salt,role,created_at,updated_at) VALUES(?,?,?,?,?,?)`).bind(username, hash, salt, 'user', at, at).run();
   const userId = result.meta.last_row_id;
-  await env.DB.batch([env.DB.prepare(`INSERT INTO user_profiles(user_id,recovery_code_hash,recovery_code_hint) VALUES(?,?,?)`).bind(userId, codeHash, code.slice(0, 7)), env.DB.prepare(`INSERT INTO audit_log(user_id,action,metadata,created_at) VALUES(?,?,?,?)`).bind(userId, 'register', JSON.stringify({ username, ...clientInfo(request) }), at)]);
+  await env.DB.batch([env.DB.prepare(`INSERT INTO user_profiles(user_id,recovery_code_hash,recovery_code_hint,nickname,avatar_id) VALUES(?,?,?,?,?)`).bind(userId, codeHash, code.slice(0, 7), username, username.slice(0, 2)), env.DB.prepare(`INSERT INTO audit_log(user_id,action,metadata,created_at) VALUES(?,?,?,?)`).bind(userId, 'register', JSON.stringify({ username, ...clientInfo(request) }), at)]);
   const token = await createSession(env, request, userId); return json({ ok: true, user: { id: userId, username, role: 'user', points: 0, level: 1 }, recoveryCode: code }, 201, { 'Set-Cookie': sessionCookie(token, request) });
 }
