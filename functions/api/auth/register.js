@@ -1,5 +1,5 @@
 import { body, error, json, now, sessionCookie } from '../../_lib/response.js';
-import { audit, createSession, ensureTables, hashPassword, randomBytes, recoveryCode, validatePassword, validateUsername, digest } from '../../_lib/auth.js';
+import { audit, clientInfo, createSession, ensureTables, hashPassword, recoveryCode, validatePassword, validateUsername, digest } from '../../_lib/auth.js';
 
 export async function onRequestPost({ request, env }) {
   try { await ensureTables(env); } catch (e) { return error(e.message, 503, 'database_unavailable'); }
